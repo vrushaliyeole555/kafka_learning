@@ -1,0 +1,41 @@
+spring:
+  kafka:
+    bootstrap-servers: 192.168.1.101:9092
+
+    # =========================
+    # CONSUMER CONFIG (UNCHANGED)
+    # =========================
+    consumer:
+      group-id: order-group-v3
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.example.consumer.model.Order
+        spring.json.trusted.packages: "*"
+
+    listener:
+      ack-mode: manual_immediate
+
+    # =========================
+    # PRODUCER CONFIG (NEW – REQUIRED FOR DLT)
+    # =========================
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      properties:
+        spring.json.add.type.headers: false
+
+server:
+  port: 8082
+
+app:
+  topic:
+    name: kafka-error-handle

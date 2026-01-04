@@ -1,0 +1,12 @@
+app.topic.name: kafka-error-handle
+
+spring:
+  kafka:
+    bootstrap-servers: 192.168.1.101:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+server:
+  port: 8081
+
